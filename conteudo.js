@@ -8,7 +8,7 @@ window.CONTEUDO={
  "citacoes": [
   {
    "nome": "Mestre Camisa",
-   "papel": "Fundador do Abadá-Capoeira",
+   "papel": "Presidente Fundador do Abadá-Capoeira",
    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIyUseqdvyLXuGmH-bbDGmxqO6pXOZtd8oE0Y-L5WZzQ&s=10",
    "citacao": "Coloque aqui uma citação do Mestre Camisa."
   },
@@ -28,53 +28,128 @@ window.CONTEUDO={
  "mestres": [
   {
    "n": "Mestre Cobra",
-   "d": "",
+   "d": "Antônio Marcelo R.Trindade\nReconhecimento 2005\nVice-Presidente da Abadá Capoeira",
    "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRABiZNi1F60o95VMOnWAo9XQ4fWMdyb2C5VtI86wwp3tMB-BJ7CSGW-1BE&s=10"
   },
   {
    "n": "Mestre Pernilongo",
-   "d": "",
+   "d": "Sidney Maurício Tempesta\nAmericana - SP\nReconhecimento 2017",
    "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHWqPxCi2VuEijbvq7BYj8jwhpH5H03nfCAn5nGM3OsLFfFLxLhbXpkd6L&s=10"
   },
   {
    "n": "Mestre Morcego",
-   "d": "",
+   "d": "Rogério Francisco da Silva\nRio de Janeiro - RJ\nReconhecimento 2011",
    "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmX8DgFOCMh5_r5-tNU5_isZ_mtUZspEYssolEmW-xUU6ajxgYYSI67I_U&s=10"
   },
   {
    "n": "Mestra Edna",
-   "d": "",
+   "d": "Edna Regina Lima Loeber \nNova York - Estados Unidos\nReconhecimento 2013",
    "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXMd4IBtL8hW5A1aczLpCVAkxUoI-TvSGt3KeoT-1deMM9qKcNNm-Dt4g&s=10"
+  },
+  {
+   "n": "Mestra Cigarra",
+   "d": "Márcia Treidler\nSan Francisco - Estados Unidos \nReconhecimento 2013",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb-zlIdPQ7iH1uSbit7rVd3L-8MqouHXVNr5w2MINL2MpkRWklnjsQuM8&s=10"
+  },
+  {
+   "n": "Mestre Canguru",
+   "d": "Waldec Vellasco Cotta\nRio de Janeiro - RJ\nReconhecimento 2013",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRcHbSv6rs4k6wMZuu0WK5yqhKz46tTwvcowwGknjtSg&s=10"
+  },
+  {
+   "n": "Mestre Paulinho Velho",
+   "d": "Paulo César Valadares Carvalho\nTeresina - PI\nReconhecimento  2021",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5I0QenKPKhcfUH5OMvSnkqbhK0rY2kji6y6QnnHsGi1nZ_bt0FlaJDsIU&s=10"
+  },
+  {
+   "n": "Mestre Periquito verde",
+   "d": "Jorge Luiz de Freitas\nCuritiba - PR\nReconhecimento  2021",
+   "f": "https://blogger.googleusercontent.com/img/a/AVvXsEjXNWE1wLX2GbAVdIN31q1do52tG97qJvhPB_CB2gEx2Pk2lg64onLes-cdLHD7OLOxtIszxdW1V2yS4h2eiDXgCnpgo0cB1ungSER1lkBXkySH_I6oJmq2duhoZfdBtKQo80v_CvhX5ASg5QJcRqic1j9OGpuliPkgqc_e2slC8Pm0EOgZDqgD3G68DAU=rw"
+  },
+  {
+   "n": "Mestre Apache",
+   "d": "Willians da Silva Marques\nRio de Janeiro-BR\nReconhecimento  2021",
+   "f": "https://blogger.googleusercontent.com/img/a/AVvXsEisLR7sxIzwxjJ--fPn7M-BOi8CYhFTzMKbQ3Weiat3oubQXHYDWzbmJBA7Q2EOTeRX9E4TSP2_uzQ8MRoVq_9zKafRy8aLtHwGMpGM5e87vjSgu9GBmIwvsYwAkAL01lKYca0cdGTwvVYGnQ0ItlfF5GQEg8jH6AySgbmjJhor6sdl6jtdeBzLzXTvOXM=rw"
+  },
+  {
+   "n": "Mestre Bode",
+   "d": "Cassius Vinicius Caetano Guimarães\nFlorianópolis - SC\nReconhecimento  2025",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjl9J0k2NsXgjYPzLOLXjiqRnyr4DkBN8ZSabDl0-WCgQHR5bUv1PcfCRJ&s=10"
+  },
+  {
+   "n": "Mestre Cascão",
+   "d": "Fernando Monteiro\nBraga - Portugal\nReconhecimento  2025",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6S5Xi8MXueGXVcbV_MPJO332sKSG8cc8Q6FEvNhw4_Q&s=10"
+  },
+  {
+   "n": "Mestre Tigre",
+   "d": "Francisco Alves Filho\nBruxelas - Bélgica\nReconhecimento  2025",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjjc4r7DHxfTC1Y3sor2RFrrfJAHEXoLlbqnV-k9OAxw&s=10"
   }
  ],
  "mestrandos": [
   {
-   "n": "[Mestrando 1]",
+   "n": "Mestrando Sorriso",
+   "d": "Ilson Silva\nBrasília - DF",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAEexzZeT_Fw-QYkooESQuXgnI2cSXvo-2of9dkTDuyA&s=10"
+  },
+  {
+   "n": "Mestrando Job",
+   "d": "Jobson de Faria\nAmericana - SP",
+   "f": ""
+  },
+  {
+   "n": "Mestrando Cavalo",
+   "d": "Luís Eugênio Castanho\nCapão Bonito - SP",
+   "f": ""
+  },
+  {
+   "n": "Mestranda Yara",
+   "d": "Yara Cordeiro\nWashington - D.C.",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_2ZBpTGnimF-Hc4-e0rk8Y_KuRF3T2jXosMEXVq3rEQ&s=10"
+  },
+  {
+   "n": "Mestrando Sapao",
+   "d": "Anderson Flávio\nContagem - MG",
+   "f": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3-Mb4fwvSs4INIUbSR8sfO4JR0EThJWbOETW3J1BQg&s=10"
+  },
+  {
+   "n": "Mestrando Camaleao",
    "d": "",
    "f": ""
   },
   {
-   "n": "[Mestrando 2]",
+   "n": "Mestrando Estacio",
    "d": "",
    "f": ""
   },
   {
-   "n": "[Mestrando 3]",
+   "n": "Mestrando Jockey",
    "d": "",
    "f": ""
   },
   {
-   "n": "[Mestrando 4]",
+   "n": "Mestrando Teco",
    "d": "",
    "f": ""
   },
   {
-   "n": "[Mestrando 5]",
+   "n": "Mestrando Esquilão",
    "d": "",
    "f": ""
   },
   {
-   "n": "[Mestrando 6]",
+   "n": "Mestrando Leao",
+   "d": "",
+   "f": ""
+  },
+  {
+   "n": "Mestrando Goma",
+   "d": "",
+   "f": ""
+  },
+  {
+   "n": "Mestrando Coca",
    "d": "",
    "f": ""
   }

@@ -35,7 +35,9 @@ var FOTO_CAMISA=CONTEUDO.fotoCamisa;
 var MESTRES=CONTEUDO.mestres;
 var MESTRANDOS=CONTEUDO.mestrandos;
 document.getElementById("fotoCamisa").innerHTML=FOTO_CAMISA?'<img src="'+FOTO_CAMISA+'" alt="Foto de Mestre Camisa">':I("person");
-function pcard(m){var d=document.createElement("div");d.className="card pc";var av=E(m.f)?'<img class="av" src="'+E(m.f)+'" alt="Foto de '+E(m.n)+'">':'<div class="av" role="img" aria-label="Foto de '+E(m.n)+'">'+I("person")+'</div>';d.innerHTML=av+'<h3>'+E(m.n)+'</h3><p>'+(E(m.d)||"[Escreva aqui a trajetória e o núcleo.]")+'</p>';return d;}
+function br(s){return s.replace(/\n/g,"<br>").replace(/(?:\s|<br>)*Reconhecimento/g,"<br>Reconhecimento").replace(/^(<br>)+/,"");}
+function pcard(m){var d=document.createElement("div");d.className="card pc";var av=E(m.f)?'<img class="av" src="'+E(m.f)+'" alt="Foto de '+E(m.n)+'">':'<div class="av" role="img" aria-label="Foto de '+E(m.n)+'">'+I("person")+'</div>';d.innerHTML=av+'<h3>'+br(E(m.n))+'</h3><p>'+(br(E(m.d))||"[Escreva aqui a trajetória e o núcleo.]")+'</p>';return d;}
+
 function multi(el,items,per){var pages=Math.ceil(items.length/per),i=0,t,box=el.querySelector(".mt"),dots=el.querySelector(".dots"),ds=[];
 box.style.gridTemplateColumns="repeat("+per+",minmax(0,1fr))";
 for(var k=0;k<pages;k++){var b=document.createElement("i");(function(k){b.onclick=function(){go(k);};})(k);dots.appendChild(b);ds.push(b);}
