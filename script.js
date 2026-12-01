@@ -7,7 +7,7 @@ var s=document.getElementById("slides"),d=document.getElementById("dots"),i=0,t,
 MESTRES.forEach(function(m,k){
 var e=document.createElement("div");e.className="slide";
 var ini=E(m.nome).replace("Mestre ","").charAt(0);
-var ph=E(m.foto)?'<img class="ph" src="'+E(m.foto)+'" alt="Foto de '+E(m.nome)+'">':'<div class="ph" role="img" aria-label="Foto de '+E(m.nome)+'">'+ini+'</div>';
+var ph=E(m.foto)?'<img class="ph" referrerpolicy="no-referrer" src="'+E(m.foto)+'" alt="Foto de '+E(m.nome)+'">':'<div class="ph" role="img" aria-label="Foto de '+E(m.nome)+'">'+ini+'</div>';
 e.innerHTML=ph+'<blockquote>“'+E(m.citacao)+'”</blockquote><h3>'+E(m.nome)+'</h3><small>'+E(m.papel)+'</small>';
 s.appendChild(e);els.push(e);
 var b=document.createElement("i");b.onclick=function(){go(k);};d.appendChild(b);dots.push(b);
@@ -34,10 +34,9 @@ document.querySelector(".sym").innerHTML=["drum","music","person","leaf"].map(fu
 var FOTO_CAMISA=CONTEUDO.fotoCamisa;
 var MESTRES=CONTEUDO.mestres;
 var MESTRANDOS=CONTEUDO.mestrandos;
-document.getElementById("fotoCamisa").innerHTML=FOTO_CAMISA?'<img src="'+FOTO_CAMISA+'" alt="Foto de Mestre Camisa">':I("person");
+document.getElementById("fotoCamisa").innerHTML=FOTO_CAMISA?'<img referrerpolicy="no-referrer" src="'+E(FOTO_CAMISA)+'" alt="Foto de Mestre Camisa">':I("person");
 function br(s){return s.replace(/\n/g,"<br>").replace(/(?:\s|<br>)*Reconhecimento/g,"<br>Reconhecimento").replace(/^(<br>)+/,"");}
-function pcard(m){var d=document.createElement("div");d.className="card pc";var av=E(m.f)?'<img class="av" src="'+E(m.f)+'" alt="Foto de '+E(m.n)+'">':'<div class="av" role="img" aria-label="Foto de '+E(m.n)+'">'+I("person")+'</div>';d.innerHTML=av+'<h3>'+br(E(m.n))+'</h3><p>'+(br(E(m.d))||"[Escreva aqui a trajetória e o núcleo.]")+'</p>';return d;}
-
+function pcard(m){var d=document.createElement("div");d.className="card pc";var av=E(m.f)?'<img class="av" referrerpolicy="no-referrer" src="'+E(m.f)+'" alt="Foto de '+E(m.n)+'">':'<div class="av" role="img" aria-label="Foto de '+E(m.n)+'">'+I("person")+'</div>';d.innerHTML=av+'<h3>'+br(E(m.n))+'</h3><p>'+(br(E(m.d))||"[Escreva aqui a trajetória e o núcleo.]")+'</p>';return d;}
 function multi(el,items,per){var pages=Math.ceil(items.length/per),i=0,t,box=el.querySelector(".mt"),dots=el.querySelector(".dots"),ds=[];
 box.style.gridTemplateColumns="repeat("+per+",minmax(0,1fr))";
 for(var k=0;k<pages;k++){var b=document.createElement("i");(function(k){b.onclick=function(){go(k);};})(k);dots.appendChild(b);ds.push(b);}
@@ -49,11 +48,11 @@ multi(document.getElementById("mc-mestres"),MESTRES,2);
 multi(document.getElementById("mc-mestrandos"),MESTRANDOS,3);
 var FOTOS_FUNDO=CONTEUDO.fotosFundo;
 var FB=["linear-gradient(135deg,#111,#6b3e26)","linear-gradient(135deg,#6b3e26,#b3121b)","linear-gradient(135deg,#b3121b,#111)"];
-var bg=document.getElementById("bg"),bsrc=FOTOS_FUNDO.length?FOTOS_FUNDO.map(function(u){return 'url("'+u+'")';}):FB,bi=0;
+var bg=document.getElementById("bg"),bsrc=FOTOS_FUNDO.length?FOTOS_FUNDO.map(function(u){return 'url("'+u.replace(/"/g,"%22")+'")';}):FB,bi=0;
 bsrc.forEach(function(s){var e=document.createElement("i");e.style.backgroundImage=s;bg.appendChild(e);});
 function nb(){var l=bg.children;for(var k=0;k<l.length;k++)l[k].classList.toggle("on",k===bi);bi=(bi+1)%l.length;}
 nb();setInterval(nb,5000);
 var C=CONTEUDO,ct=C.contato||{},wa=(ct.whatsapp||"").replace(/\D/g,"");
 document.getElementById("gridCidades").innerHTML=(C.cidades||[]).map(function(c){return '<div class="card"><h3><span class="ic">'+I("pin")+'</span>'+E(c.pais)+'</h3><p>'+E(c.texto)+'</p></div>';}).join("");
-document.getElementById("contatoInfo").innerHTML='<b>Local:</b> '+E(ct.local)+' ·<br> <b>Horários:</b> '+E(ct.horarios)+(ct.whatsapp?'  ·<br> <b>WhatsApp:</b> '+(wa?'<a href="https://wa.me/'+wa+'" style="color:var(--accent)">'+E(ct.whatsapp)+'</a>':E(ct.whatsapp)):'');
+document.getElementById("contatoInfo").innerHTML='<b>Local:</b> '+E(ct.local)+' · <b>Horários:</b> '+E(ct.horarios)+(ct.whatsapp?' · <b>WhatsApp:</b> '+(wa?'<a href="https://wa.me/'+wa+'" style="color:var(--accent)">'+E(ct.whatsapp)+'</a>':E(ct.whatsapp)):'');
 document.getElementById("cidadeRodape").textContent=ct.cidade||"";

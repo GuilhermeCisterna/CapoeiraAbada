@@ -8,11 +8,12 @@ function el(t,p,k){var e=document.createElement(t);for(var a in p){if(a==="class
 function btn(l,f){return el("button",{class:"sm",text:l,onclick:f});}
 function rot(l,x){return el("div",{class:"fl"},[el("span",{text:l}),x]);}
 function shrink(f,max,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.82));};i.src=r.result;};r.readAsDataURL(f);}
+function fixUrl(u){u=u.trim().replace(/^["']+|["']+$/g,"");var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^ ]*?id=)([\w-]+)/);if(m)return"https://lh3.googleusercontent.com/d/"+m[1];if(/^www\./.test(u))u="https://"+u;return u.replace("//www.dropbox.com","//dl.dropboxusercontent.com").replace(/[?&]dl=0/,"");}
 function img(get,set,max){
 var pv=el("div",{class:"pv"}),url;
-function draw(){pv.innerHTML="";var v=get();if(v)pv.appendChild(el("img",{src:v}));else pv.textContent="sem foto";}
+function draw(){pv.innerHTML="";var v=get();if(v)pv.appendChild(el("img",{src:v,referrerPolicy:"no-referrer",onerror:function(){pv.textContent="não carregou";st.className="warn";st.textContent="Essa imagem não abriu. Use o link direto da imagem (que termina em .jpg, .png ou .webp) ou envie o arquivo pelo botão Escolher foto.";}}));else pv.textContent="sem foto";}
 var file=el("input",{type:"file",accept:"image/*",onchange:function(){var f=this.files[0];this.value="";if(!f)return;shrink(f,max,function(u){set(u);url.value="";draw();save();});}});
-url=el("input",{type:"text",placeholder:"ou cole o endereço de uma imagem",value:(get()&&get().indexOf("data:")!==0)?get():"",onchange:function(){set(this.value.trim());draw();save();}});
+url=el("input",{type:"text",placeholder:"ou cole o endereço de uma imagem",value:(get()&&get().indexOf("data:")!==0)?get():"",onchange:function(){var v=fixUrl(this.value);this.value=v;set(v);draw();save();},onpaste:function(){var i=this;setTimeout(function(){i.onchange();},0);}});
 draw();
 return el("div",{class:"img"},[pv,el("div",{class:"ctl"},[el("label",{class:"bt up",text:"Escolher foto"},[file]),url,btn("Remover foto",function(){set("");url.value="";draw();save();})])]);}
 function campo(o,k,t,l,max){

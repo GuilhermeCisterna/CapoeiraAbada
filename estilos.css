@@ -44,7 +44,6 @@ header::before{content:"";display:block;height:5px;background:linear-gradient(90
 nav a.on{color:var(--accent);font-weight:700}
 .logo{display:inline-flex;align-items:center;gap:8px}
 .logo img{height:70px;width:auto;display:block}
-.logo a{display:block}
 .sym{font-size:30px;letter-spacing:10px;margin-bottom:10px}
 .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:58% 42% 52% 48%/46% 56% 44% 54%;background:var(--bg);border:2px solid var(--gold);color:var(--accent);margin-right:10px;vertical-align:middle;transform:rotate(-5deg)}
 .ic svg{width:20px;height:20px}
@@ -78,3 +77,5 @@ nav a svg{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 .herobox .ic{background:rgba(255,255,255,.12);color:#fff;border-color:#fff;text-shadow:none}
 @media (prefers-reduced-motion:reduce){#bg i{transition:opacity 1.4s ease}#bg i.on{transform:none}}
 @media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+.logo a{display:block}
