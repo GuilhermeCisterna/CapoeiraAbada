@@ -56,3 +56,23 @@ var C=CONTEUDO,ct=C.contato||{},wa=(ct.whatsapp||"").replace(/\D/g,"");
 document.getElementById("gridCidades").innerHTML=(C.cidades||[]).map(function(c){return '<div class="card"><h3><span class="ic">'+I("pin")+'</span>'+E(c.pais)+'</h3><p>'+E(c.texto)+'</p></div>';}).join("");
 document.getElementById("contatoInfo").innerHTML='<b>Local:</b> '+E(ct.local)+' · <b>Horários:</b> '+E(ct.horarios)+(ct.whatsapp?' · <b>WhatsApp:</b> '+(wa?'<a href="https://wa.me/'+wa+'" style="color:var(--accent)">'+E(ct.whatsapp)+'</a>':E(ct.whatsapp)):'');
 document.getElementById("cidadeRodape").textContent=ct.cidade||"";
+(function(){
+var M=window.MAPA_BR,EST=CONTEUDO.estados||{},svg=document.getElementById("mapaBR"),pn=document.getElementById("mapaPainel"),NS="http://www.w3.org/2000/svg";
+if(!M||!svg||!pn)return;
+function cid(u){return(EST[u]||[]).filter(function(c){return String(c).trim();});}
+function tem(u){return cid(u).length>0;}
+var skip={DF:1,SE:1,AL:1,PB:1,RN:1,ES:1},U=Object.keys(M);
+U.forEach(function(u){var p=document.createElementNS(NS,"path"),t=document.createElementNS(NS,"title");
+p.setAttribute("d",M[u].d);p.setAttribute("data-uf",u);p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label",M[u].n);
+if(tem(u))p.setAttribute("class","tem");t.textContent=M[u].n;p.appendChild(t);
+p.onclick=function(){show(u);};p.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(u);}};svg.appendChild(p);});
+var SM={RN:1,PB:1,AL:1,SE:1,ES:1,DF:1};
+U.forEach(function(u){var t=document.createElementNS(NS,"text"),c=(tem(u)?"tem":"")+(SM[u]?" sm":"");t.setAttribute("x",M[u].x);t.setAttribute("y",M[u].y+(SM[u]?2:3));if(c.trim())t.setAttribute("class",c.trim());t.textContent=u;svg.appendChild(t);});
+function chips(u){var l=U.filter(tem);return l.length?'<p class="mp-leg">Estados com núcleos (em vermelho no mapa):</p><div class="chips">'+l.map(function(k){return '<button class="chip'+(k===u?' sel':'')+'" data-uf="'+k+'">'+E(M[k].n)+'</button>';}).join("")+'</div>':'';}
+function show(u){svg.querySelectorAll("path").forEach(function(p){p.classList.toggle("sel",p.getAttribute("data-uf")===u);});svg.querySelectorAll("text").forEach(function(t){t.classList.toggle("selt",t.textContent===u);});
+if(!u){pn.innerHTML='<h3>Clique em um estado</h3><p>Veja as cidades onde existe o Abadá-Capoeira.</p>'+chips();return;}
+var cs=cid(u);
+pn.innerHTML='<h3>'+E(M[u].n)+' ('+u+')</h3>'+(cs.length?'<p style="margin:4px 0 0">Cidades com Abadá-Capoeira:</p><ul class="mp-lista">'+cs.map(function(c){return '<li>'+E(c)+'</li>';}).join("")+'</ul>':'<p>Ainda não há cidades cadastradas neste estado.</p>')+chips(u);}
+pn.onclick=function(e){var b=e.target.closest?e.target.closest(".chip"):null;if(b)show(b.getAttribute("data-uf"));};
+show(null);
+})();

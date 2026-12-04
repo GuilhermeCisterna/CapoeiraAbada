@@ -79,3 +79,21 @@ nav a svg{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 @media (prefers-reduced-motion:reduce){.slide{animation:none}}
 
 .logo a{display:block}
+.mapa-box{display:grid;grid-template-columns:minmax(300px,620px) 1fr;gap:28px;align-items:start;margin-top:20px}
+@media (max-width:760px){.mapa-box{grid-template-columns:1fr}}
+.mapa{overflow-x:auto}
+.mapa svg{width:100%;min-width:520px;height:auto;display:block}
+.mapa path{fill:var(--line);stroke:var(--bg);stroke-width:.9;cursor:pointer;transition:fill .2s}
+.mapa path.tem{fill:var(--accent)}
+.mapa path:hover,.mapa path:focus{fill:var(--gold);outline:none}
+.mapa path.sel{fill:var(--gold);stroke:var(--text);stroke-width:1.6}
+.mapa text{font:700 8px "Trebuchet MS",sans-serif;fill:var(--text);pointer-events:none;text-anchor:middle}
+.mapa text.tem{fill:#fff}
+.mp-lista{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mp-lista li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+.mp-leg{margin:18px 0 6px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:4px 12px}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.mapa text.sm{font-size:5.4px}
+.mapa text.selt{fill:#fff}
